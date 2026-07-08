@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Urban Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .notfound-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(8,28,21,0.92) 0%, rgba(27,67,50,0.85) 100%),
+        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1920&q=80') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 60px;
+      text-align: center;
+    }
+
+    .notfound-wrap::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: -120px;
+      width: 400px; height: 400px;
+      background: rgba(116,198,157,0.10);
+      border-radius: 50%;
+    }
+
+    .notfound-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -140px; right: -100px;
+      width: 380px; height: 380px;
+      background: rgba(116,198,157,0.08);
+      border-radius: 50%;
+    }
+
+    .notfound-leaf {
+      font-size: 4.5rem;
+      color: var(--mint);
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: leaf-sway 3s ease-in-out infinite;
+    }
+
+    @keyframes leaf-sway {
+      0%, 100% { transform: rotate(-8deg); }
+      50%      { transform: rotate(8deg); }
+    }
+
+    .notfound-code {
+      font-size: clamp(5rem, 18vw, 11rem);
+      font-weight: 800;
+      line-height: 0.9;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .notfound-code span { color: var(--mint); }
+
+    .notfound-title {
+      color: var(--white);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin: 18px 0 14px;
+    }
+
+    .notfound-desc {
+      color: rgba(255,255,255,0.70);
+      max-width: 480px;
+      margin: 0 auto 38px;
+      font-size: 1rem;
+    }
+
+    .notfound-search {
+      max-width: 480px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+
+    .notfound-search input {
+      width: 100%;
+      padding: 16px 56px 16px 22px;
+      border-radius: 100px;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .notfound-search input::placeholder { color: rgba(255,255,255,0.55); }
+
+    .notfound-search input:focus {
+      border-color: var(--mint);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 0 4px rgba(116,198,157,0.15);
+    }
+
+    .notfound-search button {
+      position: absolute;
+      right: 6px; top: 6px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mint), var(--jade));
+      border: none;
+      color: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .notfound-search button:hover {
+      transform: scale(1.08);
+    }
+
+    .notfound-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .nf-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nf-chip:hover {
+      background: rgba(116,198,157,0.18);
+      border-color: var(--mint);
+      color: var(--mint);
+      transform: translateY(-2px);
+    }
+
+    .notfound-pot {
+      position: absolute;
+      bottom: 0;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @media (max-width: 575px) {
+      .notfound-wrap { padding: 110px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="uj-navbar navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+      Urban<span>Jungle</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="plants.html">Plants</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="plants.html"><i class="fa-solid fa-bag-shopping me-1"></i> Shop Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 404 SECTION -->
+<section class="notfound-wrap">
+  <div class="container position-relative" style="z-index:2;">
+    <span class="notfound-leaf"><i class="fa-solid fa-leaf"></i></span>
+    <div class="notfound-code">4<span>0</span>4</div>
+    <h1 class="notfound-title">This Plant Has Wandered Off</h1>
+    <p class="notfound-desc">The page you're looking for must have been repotted elsewhere. Let's get you back to greener pages.</p>
+
+    <form class="notfound-search" onsubmit="return false;">
+      <input type="text" placeholder="Search for plants, e.g. Monstera, Snake Plant..." aria-label="Search"/>
+      <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div class="notfound-links">
+      <a href="index.html" class="nf-chip"><i class="fa-solid fa-house"></i> Back to Home</a>
+      <a href="plants.html" class="nf-chip"><i class="fa-solid fa-seedling"></i> Browse Plants</a>
+      <a href="about.html" class="nf-chip"><i class="fa-solid fa-circle-info"></i> About Us</a>
+      <a href="contact.html" class="nf-chip"><i class="fa-solid fa-envelope"></i> Contact Support</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="uj-footer">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>Urban<span>Jungle</span></div>
+        <p class="footer-desc">Premium plants, curated collections, and expert care guidance since 2009. Making green living beautiful and accessible across Europe.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-6">
+        <p class="footer-heading">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Home</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Plants</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right fa-xs"></i>About Us</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-sm-6">
+        <p class="footer-heading">Plants</p>
+        <ul class="footer-links">
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Indoor Plants</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Outdoor Plants</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Rare & Exotic</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Succulents</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Get in Touch</p>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-location-dot"></i></span><span>Prinsengracht 124, 1015 DZ Amsterdam, Netherlands</span></div>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-phone"></i></span><span>+31 20 123 4567</span></div>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-envelope"></i></span><span>hello@urbanjungle.nl</span></div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <span>© 2025 Urban Jungle. All rights reserved.</span>
+      <div class="d-flex gap-4">
+        <a href="#" style="color:rgba(255,255,255,0.40);font-size:0.83rem;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.40);font-size:0.83rem;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

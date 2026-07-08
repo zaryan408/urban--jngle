@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Urban Jungle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"/>
+  <style>
+/* =============================================
+   URBAN JUNGLE - Main Stylesheet
+   Premium Plant Nursery Website
+   ============================================= */
+
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --dark:       #081C15;
+  --forest:     #1B4332;
+  --jade:       #2D6A4F;
+  --mint:       #74C69D;
+  --pale:       #D8F3DC;
+  --white:      #FFFFFF;
+  --off-white:  #F8FDF9;
+  --text-dark:  #0D1F14;
+  --text-muted: #6B8C77;
+  --shadow-sm:  0 2px 12px rgba(8,28,21,0.08);
+  --shadow-md:  0 8px 32px rgba(8,28,21,0.14);
+  --shadow-lg:  0 20px 60px rgba(8,28,21,0.20);
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  40px;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.25; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+
+.display-font { font-family: 'Playfair Display', serif; }
+
+p { color: var(--text-muted); }
+
+a { text-decoration: none; transition: var(--transition); }
+
+/* --- Utility Classes --- */
+.section-pad   { padding: 100px 0; }
+.section-pad-sm{ padding: 60px 0; }
+
+.text-jade  { color: var(--jade) !important; }
+.text-mint  { color: var(--mint) !important; }
+.text-dark  { color: var(--dark) !important; }
+.text-forest{ color: var(--forest) !important; }
+.bg-dark-uj { background: var(--dark) !important; }
+.bg-forest  { background: var(--forest) !important; }
+.bg-pale    { background: var(--pale) !important; }
+.bg-off     { background: var(--off-white) !important; }
+
+.fw-800 { font-weight: 800; }
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--jade);
+  background: rgba(45,106,79,0.10);
+  padding: 6px 18px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto 50px;
+}
+
+/* --- Buttons --- */
+.btn-uj {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 34px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.btn-uj-primary {
+  background: linear-gradient(135deg, var(--jade) 0%, var(--forest) 100%);
+  color: var(--white);
+  box-shadow: 0 6px 24px rgba(45,106,79,0.35);
+}
+.btn-uj-primary:hover {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--dark) 100%);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(45,106,79,0.45);
+}
+
+.btn-uj-outline {
+  background: transparent;
+  color: var(--jade);
+  border: 2px solid var(--jade);
+}
+.btn-uj-outline:hover {
+  background: var(--jade);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-uj-white {
+  background: var(--white);
+  color: var(--forest);
+  box-shadow: 0 6px 24px rgba(8,28,21,0.18);
+}
+.btn-uj-white:hover {
+  background: var(--pale);
+  color: var(--dark);
+  transform: translateY(-2px);
+}
+
+.btn-uj-ghost {
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.5);
+  backdrop-filter: blur(8px);
+}
+.btn-uj-ghost:hover {
+  background: rgba(255,255,255,0.28);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ===================================================
+   NAVBAR
+   =================================================== */
+.uj-navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 0;
+  transition: var(--transition);
+}
+
+.uj-navbar.scrolled {
+  background: rgba(8, 28, 21, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(116,198,157,0.15);
+  padding: 12px 0;
+  box-shadow: 0 4px 30px rgba(8,28,21,0.25);
+}
+
+.uj-navbar .navbar-brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white) !important;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--mint), var(--jade));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.navbar-brand span { color: var(--mint); }
+
+.uj-navbar .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 8px 16px !important;
+  border-radius: 8px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.uj-navbar .nav-link:hover,
+.uj-navbar .nav-link.active {
+  color: var(--mint) !important;
+  background: rgba(116,198,157,0.10);
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--mint), var(--jade)) !important;
+  color: var(--white) !important;
+  padding: 8px 22px !important;
+  border-radius: 100px !important;
+  font-weight: 600 !important;
+  margin-left: 8px;
+  box-shadow: 0 4px 16px rgba(116,198,157,0.35);
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(116,198,157,0.45) !important;
+  background: rgba(255,255,255,0) !important;
+  color: var(--white) !important;
+}
+
+.navbar-toggler {
+  border: 2px solid rgba(255,255,255,0.4) !important;
+  padding: 6px 10px !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C255%2C255%2C0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* ===================================================
+   HERO SECTIONS
+   =================================================== */
+.hero-home {
+  min-height: 100vh;
+  background:
+    linear-gradient(to bottom right, rgba(8,28,21,0.80) 0%, rgba(27,67,50,0.65) 50%, rgba(8,28,21,0.75) 100%),
+    url('https://images.unsplash.com/photo-1545241047-6083a3684587?w=1920&q=85') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-home::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--white), transparent);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(116,198,157,0.18);
+  border: 1px solid rgba(116,198,157,0.35);
+  color: var(--mint);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  background: var(--mint);
+  border-radius: 50%;
+  animation: pulse-dot 1.8s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(1.4); }
+}
+
+.hero-title {
+  color: var(--white);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+.hero-title .accent { color: var(--mint); }
+
+.hero-desc {
+  color: rgba(255,255,255,0.75);
+  font-size: 1.12rem;
+  margin-bottom: 38px;
+  max-width: 520px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 52px;
+  flex-wrap: wrap;
+}
+
+.hero-stat .num {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--mint);
+  line-height: 1;
+}
+.hero-stat .lbl {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 140px;
+  right: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(116,198,157,0.6));
+  animation: scroll-line 2s ease infinite;
+}
+
+@keyframes scroll-line {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* --- Page Hero (inner pages) --- */
+.page-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  position: relative;
+}
+
+.page-hero-plants {
+  background:
+    linear-gradient(135deg, rgba(8,28,21,0.88) 0%, rgba(27,67,50,0.80) 100%),
+    url('https://images.unsplash.com/photo-1463936575829-25148e1db1b8?w=1920&q=80') center/cover no-repeat;
+}
+
+.page-hero-about {
+  background:
+    linear-gradient(135deg, rgba(8,28,21,0.85) 0%, rgba(45,106,79,0.75) 100%),
+    url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1920&q=80') center/cover no-repeat;
+}
+
+.page-hero-contact {
+  background:
+    linear-gradient(135deg, rgba(8,28,21,0.88) 0%, rgba(27,67,50,0.78) 100%),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80') center/cover no-repeat;
+}
+
+.page-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.page-breadcrumb {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+}
+.page-breadcrumb a { color: var(--mint); }
+
+/* ===================================================
+   FEATURED PLANTS / CARDS
+   =================================================== */
+.plant-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid rgba(116,198,157,0.10);
+  height: 100%;
+}
+
+.plant-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(116,198,157,0.25);
+}
+
+.plant-card-img {
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+
+.plant-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+
+.plant-card:hover .plant-card-img img { transform: scale(1.10); }
+
+.card-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-new   { background: var(--mint); color: var(--dark); }
+.badge-sale  { background: #E76F51; color: var(--white); }
+.badge-hot   { background: var(--forest); color: var(--white); }
+
+.plant-card-body { padding: 22px; }
+
+.plant-stars { color: #F4A261; font-size: 0.8rem; }
+.plant-reviews { font-size: 0.78rem; color: var(--text-muted); }
+
+.plant-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 8px 0 4px;
+}
+
+.plant-latin {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.plant-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--jade);
+  margin-top: 12px;
+}
+
+.plant-price .old-price {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-cart {
+  flex: 1;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--jade), var(--forest));
+  color: var(--white);
+  border: none;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-cart:hover {
+  background: linear-gradient(135deg, var(--forest), var(--dark));
+  transform: translateY(-1px);
+}
+
+.btn-wish {
+  width: 40px; height: 40px;
+  background: var(--pale);
+  border: none;
+  border-radius: 50%;
+  color: var(--jade);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.btn-wish:hover { background: var(--jade); color: var(--white); }
+
+/* ===================================================
+   WHY CHOOSE US
+   =================================================== */
+.feature-icon-wrap {
+  width: 68px; height: 68px;
+  background: linear-gradient(135deg, var(--pale) 0%, rgba(116,198,157,0.2) 100%);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  color: var(--jade);
+  margin-bottom: 20px;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.feature-card {
+  padding: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(116,198,157,0.12);
+  background: var(--white);
+  transition: var(--transition);
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(116,198,157,0.30);
+}
+.feature-card:hover .feature-icon-wrap {
+  background: linear-gradient(135deg, var(--jade), var(--forest));
+  color: var(--white);
+}
+
+.feature-card h4 { font-size: 1.05rem; color: var(--dark); margin-bottom: 10px; }
+.feature-card p  { font-size: 0.9rem; margin: 0; }
+
+/* ===================================================
+   COUNTER SECTION
+   =================================================== */
+.counter-section {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--forest) 100%);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.counter-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: rgba(116,198,157,0.06);
+  border-radius: 50%;
+}
+
+.counter-card {
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+}
+
+.counter-num {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--mint);
+  line-height: 1;
+  font-family: 'Poppins', sans-serif;
+}
+
+.counter-plus { color: var(--mint); font-size: 2rem; font-weight: 800; }
+
+.counter-label {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.70);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 8px;
+}
+
+.counter-divider {
+  width: 1px;
+  background: rgba(116,198,157,0.15);
+}
+
+/* ===================================================
+   TESTIMONIALS
+   =================================================== */
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(116,198,157,0.10);
+  transition: var(--transition);
+  height: 100%;
+  position: relative;
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(116,198,157,0.25);
+  transform: translateY(-4px);
+}
+
+.testimonial-card .quote-icon {
+  font-size: 3.5rem;
+  color: var(--pale);
+  line-height: 1;
+  font-family: Georgia, serif;
+  position: absolute;
+  top: 24px; right: 28px;
+}
+
+.testimonial-stars { color: #F4A261; font-size: 0.85rem; margin-bottom: 16px; }
+
+.testimonial-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--pale);
+}
+
+.author-name  { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+.author-title { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ===================================================
+   CTA SECTION
+   =================================================== */
+.cta-section {
+  background: linear-gradient(135deg, var(--jade) 0%, var(--dark) 100%);
+  padding: 90px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: -80px;
+  width: 350px; height: 350px;
+  background: rgba(116,198,157,0.08);
+  border-radius: 50%;
+}
+
+.cta-section::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: rgba(116,198,157,0.06);
+  border-radius: 50%;
+}
+
+.cta-section h2 { color: var(--white); }
+.cta-section p  { color: rgba(255,255,255,0.75); }
+
+/* ===================================================
+   FOOTER
+   =================================================== */
+.uj-footer {
+  background: var(--dark);
+  padding: 80px 0 0;
+  color: rgba(255,255,255,0.65);
+}
+
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.footer-brand span { color: var(--mint); }
+
+.footer-desc { font-size: 0.9rem; line-height: 1.8; margin-bottom: 24px; }
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(116,198,157,0.10);
+  border: 1px solid rgba(116,198,157,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--mint);
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+.social-icon:hover {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+.footer-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  color: rgba(255,255,255,0.60);
+  font-size: 0.9rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a:hover { color: var(--mint); padding-left: 6px; }
+
+.footer-contact-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.footer-contact-item .icon {
+  color: var(--mint);
+  width: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(116,198,157,0.10);
+  margin: 50px 0 0;
+}
+
+.footer-bottom {
+  padding: 22px 0;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.40);
+}
+
+/* ===================================================
+   PLANT CATEGORIES (Plants Page)
+   =================================================== */
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 100px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid rgba(45,106,79,0.20);
+  background: var(--white);
+  color: var(--text-muted);
+}
+.category-chip:hover,
+.category-chip.active {
+  background: var(--jade);
+  color: var(--white);
+  border-color: var(--jade);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(45,106,79,0.30);
+}
+
+/* ===================================================
+   AVAILABILITY BADGES
+   =================================================== */
+.avail-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+}
+.avail-in    { background: rgba(116,198,157,0.15); color: #1B6B3A; }
+.avail-ltd   { background: rgba(244,162,97,0.15);  color: #A0522D; }
+.avail-out   { background: rgba(239,71,111,0.12);  color: #C0392B; }
+
+/* ===================================================
+   DATATABLES CUSTOM STYLES
+   =================================================== */
+.dataTables_wrapper {
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+  border: 2px solid rgba(45,106,79,0.20) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.88rem !important;
+  outline: none !important;
+  transition: var(--transition);
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: var(--jade) !important;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.10) !important;
+}
+
+table.dataTable thead th {
+  background: linear-gradient(135deg, var(--dark), var(--forest));
+  color: var(--white) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 16px 18px !important;
+  border: none !important;
+}
+
+table.dataTable thead th.sorting::after,
+table.dataTable thead th.sorting_asc::after,
+table.dataTable thead th.sorting_desc::after {
+  color: var(--mint) !important;
+}
+
+table.dataTable tbody tr {
+  transition: var(--transition);
+}
+
+table.dataTable tbody tr:hover { background: var(--off-white) !important; }
+
+table.dataTable tbody td {
+  padding: 14px 18px !important;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(116,198,157,0.08) !important;
+  color: var(--text-dark);
+}
+
+table.dataTable.stripe tbody tr.odd { background: var(--off-white); }
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  margin: 0 2px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.85rem !important;
+  color: var(--jade) !important;
+  border: 2px solid transparent !important;
+  transition: var(--transition) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: var(--pale) !important;
+  border-color: rgba(116,198,157,0.3) !important;
+  color: var(--forest) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: linear-gradient(135deg, var(--jade), var(--forest)) !important;
+  border-color: transparent !important;
+  color: var(--white) !important;
+}
+
+.dataTables_info, .dataTables_length label {
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+}
+
+.plant-thumb {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ===================================================
+   ABOUT PAGE SPECIFIC
+   =================================================== */
+.story-img {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.story-img img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.story-img-badge {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 18px 24px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.story-img-badge .num { font-size: 2.2rem; font-weight: 800; color: var(--jade); line-height: 1; }
+.story-img-badge .lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+.mission-card {
+  padding: 36px;
+  border-radius: var(--radius-md);
+  height: 100%;
+  transition: var(--transition);
+}
+
+.mission-card.m-mission { background: linear-gradient(135deg, var(--forest), var(--dark)); }
+.mission-card.m-vision  { background: linear-gradient(135deg, var(--jade), var(--forest)); }
+
+.mission-card h3, .mission-card p { color: var(--white); }
+.mission-card p { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+
+.mission-card .mi-icon {
+  font-size: 2rem;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.team-card {
+  text-align: center;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+  transition: var(--transition);
+  border: 1px solid rgba(116,198,157,0.10);
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.team-card:hover .team-img { transform: scale(1.06); }
+
+.team-img-wrap { overflow: hidden; }
+
+.team-body { padding: 24px 22px; }
+.team-name  { font-weight: 700; font-size: 1.05rem; color: var(--dark); margin-bottom: 4px; }
+.team-role  { font-size: 0.82rem; color: var(--jade); font-weight: 600; margin-bottom: 14px; }
+
+.team-socials { display: flex; justify-content: center; gap: 10px; }
+.team-socials a {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: var(--pale);
+  color: var(--jade);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+.team-socials a:hover { background: var(--jade); color: var(--white); }
+
+/* ===================================================
+   FAQ ACCORDION
+   =================================================== */
+.uj-accordion .accordion-item {
+  border: 1px solid rgba(116,198,157,0.15) !important;
+  border-radius: var(--radius-sm) !important;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.uj-accordion .accordion-button {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--dark) !important;
+  background: var(--white) !important;
+  box-shadow: none !important;
+  padding: 20px 24px;
+}
+
+.uj-accordion .accordion-button:not(.collapsed) {
+  color: var(--jade) !important;
+  background: var(--off-white) !important;
+}
+
+.uj-accordion .accordion-button::after {
+  filter: hue-rotate(90deg) saturate(2);
+}
+
+.uj-accordion .accordion-body {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  padding: 0 24px 22px;
+  line-height: 1.8;
+}
+
+/* ===================================================
+   CONTACT PAGE
+   =================================================== */
+.contact-info-card {
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(116,198,157,0.10);
+  transition: var(--transition);
+  height: 100%;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(116,198,157,0.25);
+}
+
+.ci-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--pale), rgba(116,198,157,0.20));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  color: var(--jade);
+  margin: 0 auto 18px;
+  transition: var(--transition);
+}
+
+.contact-info-card:hover .ci-icon {
+  background: linear-gradient(135deg, var(--jade), var(--forest));
+  color: var(--white);
+}
+
+.contact-info-card h5 { font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.contact-info-card p  { font-size: 0.88rem; margin: 0; }
+
+/* --- Contact Form --- */
+.contact-form-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(116,198,157,0.10);
+}
+
+.form-label-uj {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-control-uj {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid rgba(116,198,157,0.20);
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+  background: var(--off-white);
+  outline: none;
+  appearance: none;
+}
+
+.form-control-uj:focus {
+  border-color: var(--jade);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(45,106,79,0.08);
+}
+
+.form-control-uj::placeholder { color: #B0C4B1; }
+
+.form-group-uj { margin-bottom: 22px; }
+
+.form-error {
+  font-size: 0.78rem;
+  color: #C0392B;
+  margin-top: 5px;
+  display: none;
+}
+.form-error.show { display: block; }
+
+/* --- Business Hours --- */
+.hours-card {
+  background: linear-gradient(135deg, var(--dark), var(--forest));
+  border-radius: var(--radius-md);
+  padding: 40px;
+  color: var(--white);
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(116,198,157,0.12);
+  font-size: 0.9rem;
+}
+
+.hours-row:last-child { border-bottom: none; }
+
+.hours-day { color: rgba(255,255,255,0.75); }
+.hours-time { font-weight: 600; color: var(--mint); }
+.hours-closed { color: rgba(255,255,255,0.35); font-style: italic; font-weight: 400; }
+
+/* --- Map --- */
+.map-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  height: 400px;
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(15%) saturate(1.1);
+}
+
+/* ===================================================
+   ANIMATIONS
+   =================================================== */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in-left.visible { opacity: 1; transform: translateX(0); }
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ===================================================
+   GLASSMORPHISM ELEMENTS
+   =================================================== */
+.glass-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: var(--radius-md);
+}
+
+/* ===================================================
+   RESPONSIVE ADJUSTMENTS
+   =================================================== */
+@media (max-width: 991px) {
+  .section-pad  { padding: 72px 0; }
+  .hero-stats   { gap: 24px; }
+  .counter-divider { display: none; }
+  .uj-navbar .navbar-collapse {
+    background: rgba(8,28,21,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid rgba(116,198,157,0.15);
+  }
+  .hero-scroll { display: none; }
+}
+
+@media (max-width: 767px) {
+  .section-pad  { padding: 56px 0; }
+  .contact-form-wrap { padding: 28px 22px; }
+  .hero-stats   { gap: 20px; }
+  .hero-stat .num { font-size: 1.4rem; }
+  .mission-card { padding: 28px 22px; }
+  .hours-card   { padding: 28px 20px; }
+}
+
+@media (max-width: 480px) {
+  .btn-uj { padding: 12px 26px; font-size: 0.88rem; }
+  .counter-num { font-size: 2.2rem; }
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--jade); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--forest); }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="uj-navbar navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>
+      Urban<span>Jungle</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="plants.html">Plants</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="plants.html"><i class="fa-solid fa-bag-shopping me-1"></i> Shop Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero-contact">
+  <div class="container" style="z-index:2;position:relative;">
+    <span class="section-eyebrow" style="color:var(--mint);background:rgba(116,198,157,0.15);">We'd Love to Hear From You</span>
+    <h1 class="page-hero-title mt-2">Get in Touch</h1>
+    <p class="page-breadcrumb"><a href="index.html">Home</a> &rsaquo; Contact Us</p>
+  </div>
+</section>
+
+<!-- CONTACT INFO CARDS -->
+<section class="section-pad-sm bg-off">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 fade-in-up">
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h5>Visit Our Greenhouse</h5>
+          <p>Prinsengracht 124<br>1015 DZ Amsterdam<br>Netherlands</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-in-up delay-1">
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fa-solid fa-phone"></i></div>
+          <h5>Call Us</h5>
+          <p>+31 20 123 4567<br>Mon–Sat, 9:00–18:00</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-in-up delay-2">
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fa-solid fa-envelope"></i></div>
+          <h5>Email Us</h5>
+          <p>hello@urbanjungle.nl<br>support@urbanjungle.nl</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-in-up delay-3">
+        <div class="contact-info-card">
+          <div class="ci-icon"><i class="fa-solid fa-comments"></i></div>
+          <h5>Live Chat</h5>
+          <p>Available 7 days a week<br>9:00–20:00 CET</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM + MAP -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <!-- FORM -->
+      <div class="col-lg-7 fade-in-left">
+        <span class="section-eyebrow">Send a Message</span>
+        <h2 class="section-title mt-2 mb-4">Have a Question?<br>Drop Us a Line</h2>
+
+        <div class="contact-form-wrap">
+          <form id="contactForm" novalidate>
+            <div class="row">
+              <div class="col-md-6 form-group-uj">
+                <label class="form-label-uj" for="cf-name">Full Name</label>
+                <input type="text" id="cf-name" class="form-control-uj" placeholder="Jane Doe" required/>
+                <span class="form-error" id="cf-name-err">Please enter your name (min. 2 characters).</span>
+              </div>
+              <div class="col-md-6 form-group-uj">
+                <label class="form-label-uj" for="cf-email">Email Address</label>
+                <input type="email" id="cf-email" class="form-control-uj" placeholder="jane@example.com" required/>
+                <span class="form-error" id="cf-email-err">Please enter a valid email address.</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 form-group-uj">
+                <label class="form-label-uj" for="cf-phone">Phone Number <span style="color:#B0C4B1;">(optional)</span></label>
+                <input type="tel" id="cf-phone" class="form-control-uj" placeholder="+31 6 1234 5678"/>
+              </div>
+              <div class="col-md-6 form-group-uj">
+                <label class="form-label-uj" for="cf-subject">Subject</label>
+                <input type="text" id="cf-subject" class="form-control-uj" placeholder="Order inquiry, plant care, etc." required/>
+                <span class="form-error" id="cf-subject-err">Please enter a subject.</span>
+              </div>
+            </div>
+            <div class="form-group-uj">
+              <label class="form-label-uj" for="cf-message">Your Message</label>
+              <textarea id="cf-message" class="form-control-uj" rows="5" placeholder="Tell us how we can help..." required></textarea>
+              <span class="form-error" id="cf-message-err">Message must be at least 10 characters.</span>
+            </div>
+            <button type="submit" id="cf-submit" class="btn-uj btn-uj-primary w-100 justify-content-center">
+              <i class="fa-solid fa-paper-plane me-2"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MAP + HOURS -->
+      <div class="col-lg-5 fade-in-right">
+        <span class="section-eyebrow">Find Us</span>
+        <h2 class="section-title mt-2 mb-4">Our Greenhouse Location</h2>
+
+        <div class="map-wrap mb-4">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2436.5!2d4.8838!3d52.3702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609c5f372a3a3%3A0x0!2zNTLCsDIyJzEyLjciTiA0wrA1MyczMC4wIkU!5e0!3m2!1sen!2snl!4v1700000000000!5m2!1sen!2snl"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Urban Jungle Location Map">
+          </iframe>
+        </div>
+
+        <div class="hours-card mb-4">
+          <h4 style="color:var(--white);margin-bottom:18px;font-size:1.05rem;"><i class="fa-solid fa-clock me-2"></i>Business Hours</h4>
+          <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">9:00 – 18:00</span></div>
+          <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 – 18:00</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 – 16:00</span></div>
+          <div class="hours-row"><span class="hours-day">Public Holidays</span><span class="hours-closed">Closed</span></div>
+        </div>
+
+        <div>
+          <p class="footer-heading" style="color:var(--dark);">Follow Us</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon" style="background:var(--pale);color:var(--jade);" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" style="background:var(--pale);color:var(--jade);" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" style="background:var(--pale);color:var(--jade);" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon" style="background:var(--pale);color:var(--jade);" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon" style="background:var(--pale);color:var(--jade);" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container text-center position-relative" style="z-index:2;">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 fade-in-up">
+        <span class="section-eyebrow" style="background:rgba(255,255,255,0.12);color:var(--pale);">Prefer to Browse?</span>
+        <h2 class="mt-3 mb-3" style="color:var(--white);">Explore Our Full<br>Plant Collection</h2>
+        <p style="color:rgba(255,255,255,0.72);margin-bottom:34px;">Over 300 varieties of indoor, outdoor, and rare plants — ready to ship.</p>
+        <a href="plants.html" class="btn-uj btn-uj-white"><i class="fa-solid fa-leaf"></i> Shop All Plants</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="uj-footer">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <div class="footer-brand"><div class="brand-icon"><i class="fa-solid fa-seedling"></i></div>Urban<span>Jungle</span></div>
+        <p class="footer-desc">Premium plants, curated collections, and expert care guidance since 2009. Making green living beautiful and accessible across Europe.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-sm-6">
+        <p class="footer-heading">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Home</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Plants</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right fa-xs"></i>About Us</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-sm-6">
+        <p class="footer-heading">Plants</p>
+        <ul class="footer-links">
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Indoor Plants</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Outdoor Plants</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Rare & Exotic</a></li>
+          <li><a href="plants.html"><i class="fa-solid fa-chevron-right fa-xs"></i>Succulents</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p class="footer-heading">Get in Touch</p>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-location-dot"></i></span><span>Prinsengracht 124, 1015 DZ Amsterdam, Netherlands</span></div>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-phone"></i></span><span>+31 20 123 4567</span></div>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-envelope"></i></span><span>hello@urbanjungle.nl</span></div>
+        <div class="footer-contact-item"><span class="icon"><i class="fa-solid fa-clock"></i></span><span>Mon–Sat: 9:00–18:00 · Sun: 10:00–16:00</span></div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <span>© 2025 Urban Jungle. All rights reserved.</span>
+      <div class="d-flex gap-4">
+        <a href="#" style="color:rgba(255,255,255,0.40);font-size:0.83rem;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.40);font-size:0.83rem;">Terms of Service</a>
+        <a href="#" style="color:rgba(255,255,255,0.40);font-size:0.83rem;">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =============================================
+   URBAN JUNGLE — Main JavaScript
+   ============================================= */
+
+$(document).ready(function () {
+
+  /* -----------------------------------------------
+     1. NAVBAR — Scroll glass effect & active link
+  ----------------------------------------------- */
+  const $navbar = $('.uj-navbar');
+
+  function updateNavbar() {
+    if ($(window).scrollTop() > 50) {
+      $navbar.addClass('scrolled');
+    } else {
+      $navbar.removeClass('scrolled');
+    }
+  }
+
+  $(window).on('scroll', updateNavbar);
+  updateNavbar();
+
+  // Highlight active nav link based on current page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  $('.uj-navbar .nav-link').each(function () {
+    const href = $(this).attr('href');
+    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+      $(this).addClass('active');
+    }
+  });
+
+  // Smooth close mobile menu on link click
+  $('.uj-navbar .nav-link').on('click', function () {
+    const $toggler = $('.navbar-toggler');
+    const $collapse = $('.navbar-collapse');
+    if ($collapse.hasClass('show')) {
+      $toggler.trigger('click');
+    }
+  });
+
+  /* -----------------------------------------------
+     2. SCROLL ANIMATIONS — IntersectionObserver
+  ----------------------------------------------- */
+  const animOpts = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        animObserver.unobserve(entry.target);
+      }
+    });
+  }, animOpts);
+
+  document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right').forEach(el => {
+    animObserver.observe(el);
+  });
+
+  /* -----------------------------------------------
+     3. ANIMATED COUNTERS
+  ----------------------------------------------- */
+  let countersStarted = false;
+
+  function animateCounter($el) {
+    const target  = parseInt($el.attr('data-target'), 10);
+    const duration = 2000;
+    const step    = duration / 60;
+    const increment = target / (duration / step);
+    let current = 0;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      $el.text(Math.floor(current).toLocaleString());
+    }, step);
+  }
+
+  function startCounters() {
+    if (countersStarted) return;
+    const $section = $('.counter-section');
+    if (!$section.length) return;
+
+    const sectionTop = $section.offset().top;
+    const scrollBottom = $(window).scrollTop() + $(window).height();
+
+    if (scrollBottom > sectionTop + 100) {
+      countersStarted = true;
+      $('.counter-num[data-target]').each(function () {
+        animateCounter($(this));
+      });
+    }
+  }
+
+  $(window).on('scroll', startCounters);
+  startCounters(); // run on load in case already in view
+
+  /* -----------------------------------------------
+     4. CATEGORY CHIPS (Plants Page)
+  ----------------------------------------------- */
+  $('.category-chip').on('click', function () {
+    $('.category-chip').removeClass('active');
+    $(this).addClass('active');
+  });
+
+  /* -----------------------------------------------
+     5. WISHLIST BUTTON TOGGLE
+  ----------------------------------------------- */
+  $(document).on('click', '.btn-wish', function () {
+    const $icon = $(this).find('i');
+    $icon.toggleClass('fa-regular fa-solid');
+    $(this).toggleClass('active-wish');
+    if ($(this).hasClass('active-wish')) {
+      $(this).css('background', 'var(--jade)').css('color', 'var(--white)');
+    } else {
+      $(this).css('background', 'var(--pale)').css('color', 'var(--jade)');
+    }
+  });
+
+  /* -----------------------------------------------
+     6. DATATABLES (Plants Page)
+  ----------------------------------------------- */
+  if ($('#plantInventoryTable').length) {
+    $('#plantInventoryTable').DataTable({
+      responsive: true,
+      pageLength: 8,
+      lengthMenu: [5, 8, 10, 25, 50],
+      order: [[1, 'asc']],
+      columnDefs: [
+        { orderable: false, targets: [0, 7] }
+      ],
+      language: {
+        search:           '',
+        searchPlaceholder: '🔍  Search plants...',
+        lengthMenu:       'Show _MENU_ plants',
+        info:             'Showing _START_ to _END_ of _TOTAL_ plants',
+        infoEmpty:        'No plants found',
+        zeroRecords:      'No matching plants found',
+        paginate: {
+          first:    '«',
+          last:     '»',
+          next:     '›',
+          previous: '‹'
+        }
+      },
+      drawCallback: function () {
+        // Re-apply animation on redraw
+        $('.dataTables_wrapper').addClass('dt-drawn');
+      }
+    });
+  }
+
+  /* -----------------------------------------------
+     7. CONTACT FORM VALIDATION
+  ----------------------------------------------- */
+  $('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+    let valid = true;
+
+    // Clear previous errors
+    $('.form-error').removeClass('show');
+    $('.form-control-uj').css('border-color', 'rgba(116,198,157,0.20)');
+
+    // Name
+    const name = $('#cf-name').val().trim();
+    if (name.length < 2) {
+      $('#cf-name-err').addClass('show');
+      $('#cf-name').css('border-color', '#E74C3C');
+      valid = false;
+    }
+
+    // Email
+    const email = $('#cf-email').val().trim();
+    const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRx.test(email)) {
+      $('#cf-email-err').addClass('show');
+      $('#cf-email').css('border-color', '#E74C3C');
+      valid = false;
+    }
+
+    // Subject
+    const subject = $('#cf-subject').val().trim();
+    if (subject.length < 3) {
+      $('#cf-subject-err').addClass('show');
+      $('#cf-subject').css('border-color', '#E74C3C');
+      valid = false;
+    }
+
+    // Message
+    const message = $('#cf-message').val().trim();
+    if (message.length < 10) {
+      $('#cf-message-err').addClass('show');
+      $('#cf-message').css('border-color', '#E74C3C');
+      valid = false;
+    }
+
+    if (valid) {
+      const $btn = $('#cf-submit');
+      $btn.html('<i class="fa-solid fa-spinner fa-spin me-2"></i> Sending...').prop('disabled', true);
+
+      setTimeout(() => {
+        $btn.html('<i class="fa-solid fa-check me-2"></i> Message Sent!').css('background', '#27AE60');
+        $('#contactForm')[0].reset();
+        setTimeout(() => {
+          $btn.html('<i class="fa-solid fa-paper-plane me-2"></i> Send Message').css('background', '').prop('disabled', false);
+        }, 3000);
+      }, 1800);
+    }
+  });
+
+  // Live validation feedback
+  $('.form-control-uj').on('input', function () {
+    if ($(this).val().trim().length > 0) {
+      $(this).css('border-color', 'var(--jade)');
+      $(this).next('.form-error, ~ .form-error').removeClass('show');
+    }
+  });
+
+  /* -----------------------------------------------
+     8. ADD TO CART BUTTON FEEDBACK
+  ----------------------------------------------- */
+  $(document).on('click', '.btn-cart', function () {
+    const $btn = $(this);
+    const orig = $btn.text();
+    $btn.html('<i class="fa-solid fa-check me-1"></i> Added!').css({
+      'background': 'linear-gradient(135deg, #27AE60, #1B6B3A)'
+    });
+    setTimeout(() => {
+      $btn.text(orig).css('background', '');
+    }, 2000);
+  });
+
+  /* -----------------------------------------------
+     9. SMOOTH SCROLL for anchor links
+  ----------------------------------------------- */
+  $('a[href^="#"]').on('click', function (e) {
+    const target = $(this.hash);
+    if (target.length) {
+      e.preventDefault();
+      $('html, body').animate({ scrollTop: target.offset().top - 80 }, 600, 'swing');
+    }
+  });
+
+  /* -----------------------------------------------
+     10. TOOLTIP / CARD MICRO INTERACTIONS
+  ----------------------------------------------- */
+  // Staggered card appearance
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.plant-card, .feature-card, .testimonial-card, .team-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.35s ease, border-color 0.35s ease';
+    cardObs.observe(card);
+  });
+
+});
+
+</script>
+</body>
+</html>
